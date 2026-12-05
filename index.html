@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Shopping</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="logo">Wild<span>Shopping</span></h1>
+      <p class="tagline">Каталог товаров</p>
+      <span class="version">Frontend v2.0</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <p id="notice" class="notice">Выберите товар кнопкой «Подробнее», добавьте его в корзину и меняйте количество по ID.</p>
+
+    <div class="filters">
+      <div class="filter-row">
+        <span class="filter-title">Категория</span>
+        <div class="buttons">
+          <button id="all" class="category active">Все товары</button>
+          <button id="electronics" class="category">Электроника</button>
+          <button id="clothes" class="category">Одежда</button>
+          <button id="home" class="category">Дом</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-title">Поиск и цена</span>
+        <div class="fields">
+          <input id="search" class="search" type="text" placeholder="Название товара">
+          <input id="minPrice" class="num" type="text" placeholder="Цена от">
+          <input id="maxPrice" class="num" type="text" placeholder="Цена до">
+          <button id="apply" class="primary">Применить</button>
+          <button id="reset">Сбросить фильтры</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-title">Сортировка</span>
+        <div class="buttons">
+          <button id="asc" class="sort">По возрастанию</button>
+          <button id="desc" class="sort">По убыванию</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns">
+      <section>
+        <div class="list-head">
+          <h2>Главный каталог</h2>
+          <p id="counter">Всего товаров: 0</p>
+        </div>
+        <div id="catalog"></div>
+      </section>
+
+      <aside class="side">
+        <section class="panel">
+          <h2>Информация о товаре</h2>
+          <div class="fields">
+            <input id="detailId" class="num" type="text" placeholder="ID товара">
+            <button id="detailBtn">Подробнее</button>
+          </div>
+          <div id="details" class="text-block">Товар не выбран</div>
+          <button id="addBtn" class="primary wide">Добавить в корзину</button>
+        </section>
+
+        <section class="panel">
+          <h2>Корзина</h2>
+          <div id="cart" class="text-block">Корзина пуста</div>
+          <div class="fields">
+            <input id="cartId" class="num" type="text" placeholder="ID позиции">
+            <button id="cartMinus">−</button>
+            <button id="cartPlus">+</button>
+            <button id="cartRemove" class="danger">Удалить</button>
+          </div>
+          <div class="totals">
+            <div><span>Позиций</span><b id="positions">0</b></div>
+            <div><span>Единиц</span><b id="units">0</b></div>
+            <div class="sum"><span>Итого</span><b id="total">0 ₽</b></div>
+          </div>
+          <button id="clearBtn" class="wide">Очистить корзину</button>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="shop.js"></script>
+</body>
+</html>
